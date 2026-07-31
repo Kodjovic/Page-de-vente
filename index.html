@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monteur Mobile — Monte des vidéos qui retiennent l'attention, depuis ton téléphone</title>
+<meta name="description" content="Formation 6 semaines, 3 lives par semaine, groupe WhatsApp privé. Apprends le rythme, les coupes, le son et la finition sur téléphone. Zéro ordinateur, zéro logiciel payant. 18 000 FCFA.">
+<meta property="og:title" content="Monteur Mobile — Monte des vidéos qui retiennent l'attention">
+<meta property="og:description" content="6 semaines, 3 séances live par semaine, un groupe WhatsApp où tu n'es jamais bloqué seul. Tout sur téléphone. 18 000 FCFA.">
+<meta property="og:type" content="website">
+<!-- À COMPLÉTER PAR LE CLIENT : URL absolue de l'image de partage (og:image), format 1200x630 -->
+<meta property="og:image" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Duo typographique choisi pour ce projet : Space Grotesk (titres) — grotesque
+     technique, un peu "interface d'app", qui évoque l'écran de téléphone plutôt que
+     l'édition papier ; Inter (texte) pour la lisibilité en petits corps sur mobile,
+     puisque 90 % de l'audience lira cette page… sur un téléphone. */
+  --font-title:'Space Grotesk','Segoe UI',sans-serif;
+  --font-body:'Inter','Segoe UI',Roboto,sans-serif;
+
+  --bg-dark:#0E0E12;
+  --bg-card:#17171E;
+  --bg-card-2:#1F1F29;
+  --line:#2C2C38;
+
+  --yellow:#FFD400;      /* accent principal (CTA) */
+  --violet:#7B2FF7;      /* accent secondaire (surfaces) */
+  --violet-text:#B98CFF; /* version éclaircie, utilisable en TEXTE sur fond sombre */
+
+  --text:#FFFFFF;
+  --text-gray:#A9AAB6;
+
+  /* Échelle de radius volontairement large et régulière : on imite les coins
+     d'un écran de smartphone, pas une carte de visite. */
+  --r-sm:12px;
+  --r-md:20px;
+  --r-lg:32px;
+  --r-phone:38px;
+
+  --ease:cubic-bezier(.22,.9,.28,1);
+  --t:.28s var(--ease);
+}
+
+/* ---------- CONTRASTES CALCULÉS (WCAG 2.0, formule officielle) ----------
+   L(#FFD400)=0.683455 ; L(#0E0E12)=0.004422 ; L(#17171E)=0.008906
+   L(#7B2FF7)=0.129608 ; L(#A9AAB6)=0.405637 ; L(#B98CFF)=0.362902 ; L(#FFF)=1
+
+   • CTA principal — texte #0E0E12 sur #FFD400 :
+     (0.683455+0.05)/(0.004422+0.05) = 0.733455/0.054422 = 13.48:1  → AAA ✅
+   • Texte secondaire #A9AAB6 sur --bg-dark  : 0.455637/0.054422 = 8.37:1 → AAA ✅
+   • Texte secondaire #A9AAB6 sur --bg-card  : 0.455637/0.058906 = 7.74:1 → AAA ✅
+   • Accent texte #B98CFF sur --bg-dark      : 0.412902/0.054422 = 7.59:1 → AAA ✅
+   • Accent texte #B98CFF sur --bg-card      : 0.412902/0.058906 = 7.01:1 → AAA ✅
+   • Blanc #FFF sur pastille violette #7B2FF7: 1.05/0.179608     = 5.85:1 → AA  ✅
+   • Jaune #FFD400 en titre sur --bg-dark    : 0.733455/0.054422 = 13.48:1 → AAA ✅
+   (Le violet #7B2FF7 en TEXTE sur fond sombre plafonne à 3.30:1 : il est donc
+    réservé aux fonds/bordures, jamais au texte — d'où --violet-text.)
+------------------------------------------------------------------------ */
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg-dark);
+  color:var(--text);
+  font-family:var(--font-body);
+  font-size:17px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:var(--font-title);line-height:1.08;letter-spacing:-.02em;font-weight:700}
+h1{font-size:clamp(2.1rem,6.4vw,4.2rem)}
+h2{font-size:clamp(1.7rem,4.4vw,2.9rem)}
+h3{font-size:clamp(1.15rem,2.4vw,1.5rem)}
+p{color:var(--text-gray)}
+strong{color:var(--text);font-weight:600}
+a{color:var(--violet-text)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.narrow{max-width:780px}
+section{padding:92px 0;border-top:1px solid var(--line)}
+.eyebrow{
+  font-family:var(--font-title);font-size:.78rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--yellow);font-weight:500;margin-bottom:18px;display:block;
+}
+.lead{font-size:clamp(1.02rem,2vw,1.2rem)}
+
+/* focus visible global (WCAG 2.4.7) */
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{
+  outline:3px solid var(--yellow);
+  outline-offset:3px;
+  border-radius:6px;
+}
+.btn-cta:focus-visible{outline:3px solid var(--violet-text);outline-offset:4px}
+
+/* ---------- HEADER ---------- */
+header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(14,14,18,.86);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.hbar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 24px;max-width:1120px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--font-title);font-weight:700;letter-spacing:-.01em}
+.logo span small{display:block;font-family:var(--font-body);font-size:.66rem;letter-spacing:.16em;color:var(--text-gray);font-weight:500}
+nav ul{display:flex;gap:26px;list-style:none}
+nav a{color:var(--text-gray);text-decoration:none;font-size:.92rem;font-weight:500;transition:color var(--t)}
+nav a:hover{color:var(--yellow)}
+
+/* ---------- CTA ---------- */
+.btn-cta{
+  display:inline-flex;align-items:center;justify-content:center;gap:12px;
+  background:var(--yellow);color:#0E0E12;
+  font-family:var(--font-title);font-weight:700;font-size:clamp(1rem,2.1vw,1.14rem);
+  letter-spacing:-.01em;text-decoration:none;
+  padding:20px 32px;border:none;border-radius:var(--r-md);
+  box-shadow:0 12px 34px rgba(255,212,0,.18);
+  transition:transform var(--t),box-shadow var(--t);
+  cursor:pointer;text-align:center;
+}
+.btn-cta:hover{transform:translateY(-3px);box-shadow:0 18px 44px rgba(255,212,0,.3)}
+.btn-cta .arrow{font-size:1.2em;line-height:1}
+.cta-block{margin-top:34px}
+.cta-note{margin-top:14px;font-size:.9rem;color:var(--text-gray)}
+
+/* ---------- HERO ---------- */
+.hero{border-top:none;padding:72px 0 88px;position:relative;overflow:hidden}
+.hero::before{
+  content:"";position:absolute;inset:-30% 40% 40% -20%;
+  background:radial-gradient(circle at 30% 30%,rgba(123,47,247,.30),transparent 62%);
+  filter:blur(10px);pointer-events:none;
+}
+.hero::after{
+  content:"";position:absolute;top:-10%;right:-14%;width:520px;height:520px;
+  background:radial-gradient(circle,rgba(255,212,0,.14),transparent 66%);pointer-events:none;
+}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.badge{
+  font-size:.79rem;font-weight:600;padding:7px 14px;border-radius:100px;
+  border:1px solid var(--line);color:var(--text-gray);background:var(--bg-card);
+}
+.badge.hot{background:var(--violet);border-color:var(--violet);color:#fff}
+.hero h1 em{font-style:normal;color:var(--yellow)}
+.hero .lead{margin-top:24px;max-width:600px}
+.hero-facts{display:flex;flex-wrap:wrap;gap:28px;margin-top:34px;padding-top:28px;border-top:1px solid var(--line)}
+.fact strong{display:block;font-family:var(--font-title);font-size:1.55rem;color:var(--yellow)}
+.fact span{font-size:.85rem;color:var(--text-gray)}
+
+/* ---------- PHONE MOCKUP ---------- */
+.phone{
+  width:100%;max-width:300px;margin:0 auto;aspect-ratio:9/16;
+  background:#000;border:9px solid #23232C;border-radius:var(--r-phone);
+  position:relative;overflow:hidden;
+  box-shadow:0 30px 70px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.05);
+}
+.phone .notch{
+  position:absolute;top:9px;left:50%;transform:translateX(-50%);
+  width:74px;height:6px;border-radius:100px;background:#2C2C38;z-index:5;
+}
+.screen{position:absolute;inset:0}
+.screen svg{width:100%;height:100%;display:block}
+.scr-label{
+  position:absolute;left:12px;right:12px;bottom:14px;z-index:4;
+  font-family:var(--font-title);font-size:.72rem;letter-spacing:.06em;
+  text-transform:uppercase;padding:9px 11px;border-radius:var(--r-sm);
+  background:rgba(14,14,18,.82);border:1px solid var(--line);
+}
+.scr-label.after{color:var(--yellow)}
+.scr-label.before{color:var(--text-gray)}
+
+/* ---------- COMPARATEUR (élément signature) ---------- */
+.compare-wrap{display:grid;grid-template-columns:320px 1fr;gap:52px;align-items:center}
+.compare{--reveal:50%;position:relative}
+.compare .layer-before{clip-path:inset(0 calc(100% - var(--reveal)) 0 0)}
+.compare .divider{
+  position:absolute;top:0;bottom:0;left:var(--reveal);width:2px;
+  background:var(--yellow);z-index:6;pointer-events:none;
+}
+.compare .divider::after{
+  content:"⇄";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:34px;height:34px;border-radius:50%;background:var(--yellow);color:#0E0E12;
+  font-size:1rem;display:flex;align-items:center;justify-content:center;font-weight:700;
+}
+.slider-row{margin-top:26px}
+.slider-row label{display:block;font-size:.9rem;font-weight:600;margin-bottom:12px}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:100px;
+  background:linear-gradient(90deg,#3A3A48,var(--violet));cursor:pointer;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:28px;height:28px;border-radius:50%;
+  background:var(--yellow);border:3px solid #0E0E12;box-shadow:0 4px 14px rgba(0,0,0,.5);
+}
+input[type=range]::-moz-range-thumb{
+  width:28px;height:28px;border-radius:50%;background:var(--yellow);
+  border:3px solid #0E0E12;
+}
+.readout{
+  margin-top:16px;background:var(--bg-card);border:1px solid var(--line);
+  border-radius:var(--r-md);padding:16px 18px;font-size:.94rem;color:var(--text-gray);
+}
+.readout b{color:var(--yellow);font-family:var(--font-title)}
+
+/* ---------- CARDS / GRIDS ---------- */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{
+  background:var(--bg-card);border:1px solid var(--line);border-radius:var(--r-lg);padding:30px;
+}
+.card h3{margin-bottom:12px}
+.card p{font-size:.98rem}
+.icon-box{
+  width:46px;height:46px;border-radius:14px;background:var(--bg-card-2);
+  border:1px solid var(--line);display:flex;align-items:center;justify-content:center;margin-bottom:18px;
+}
+.icon-box svg{width:24px;height:24px}
+
+/* miroir / agitation */
+.pain-list{list-style:none;margin-top:8px}
+.pain-list li{
+  display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);color:var(--text-gray);
+}
+.pain-list li:last-child{border-bottom:none}
+.pain-list .mk{color:var(--yellow);font-family:var(--font-title);font-weight:700;flex:0 0 auto}
+
+.belief{
+  background:linear-gradient(140deg,rgba(123,47,247,.24),rgba(255,212,0,.06));
+  border:1px solid #3A2A5E;border-radius:var(--r-lg);padding:clamp(28px,4vw,52px);
+}
+.belief blockquote{
+  font-family:var(--font-title);font-size:clamp(1.4rem,3.4vw,2.15rem);
+  line-height:1.2;font-weight:700;
+}
+.belief blockquote span{color:var(--yellow)}
+
+/* included */
+.incl{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.incl li{
+  display:flex;gap:13px;align-items:flex-start;background:var(--bg-card);
+  border:1px solid var(--line);border-radius:var(--r-md);padding:18px 20px;font-size:.97rem;color:var(--text-gray);
+}
+.incl .tick{color:var(--yellow);font-weight:700;flex:0 0 auto}
+
+/* modules */
+.module{
+  background:var(--bg-card);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:30px;margin-bottom:20px;display:grid;grid-template-columns:110px 1fr;gap:30px;
+}
+.mod-num{
+  font-family:var(--font-title);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--violet-text);
+}
+.mod-num b{display:block;font-size:2.6rem;letter-spacing:-.03em;color:var(--yellow);line-height:1}
+.module h3{margin-bottom:10px}
+.module .brief{font-size:.99rem;margin-bottom:20px}
+.check{list-style:none;display:grid;gap:9px}
+.check li{display:flex;gap:11px;font-size:.94rem;color:var(--text-gray)}
+.check .tick{color:var(--violet-text);flex:0 0 auto;font-weight:700}
+.check li.deliver{color:var(--text);font-weight:600}
+.check li.deliver .tick{color:var(--yellow)}
+
+/* formateur */
+.trainer{display:grid;grid-template-columns:280px 1fr;gap:44px;align-items:center}
+.portrait{
+  border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line);
+  background:var(--bg-card);box-shadow:0 24px 50px rgba(0,0,0,.5);
+}
+.portrait svg{width:100%;height:auto;display:block}
+
+/* résultats */
+.result-card{
+  background:var(--bg-card);border:1px solid var(--line);border-left:3px solid var(--yellow);
+  border-radius:var(--r-md);padding:22px 24px;
+}
+.result-card h3{font-size:1.05rem;margin-bottom:8px}
+.result-card p{font-size:.94rem}
+
+/* témoignages vides */
+.testi-slot{
+  border:1px dashed #3A3A48;border-radius:var(--r-lg);padding:28px;background:rgba(23,23,30,.5);
+}
+.testi-slot .ph-avatar{
+  width:56px;height:56px;border-radius:50%;background:var(--bg-card-2);
+  border:1px solid var(--line);margin-bottom:16px;display:flex;align-items:center;justify-content:center;
+}
+.testi-slot .ln{height:11px;border-radius:100px;background:var(--bg-card-2);margin-bottom:10px}
+.testi-slot .ln.s{width:55%}
+.testi-slot .ln.m{width:82%}
+.testi-note{font-size:.86rem;color:var(--text-gray);margin-top:18px}
+
+/* prix */
+.price-box{
+  background:var(--bg-card);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:clamp(26px,4vw,46px);position:relative;overflow:hidden;
+}
+.price-box::before{
+  content:"";position:absolute;top:-70px;right:-70px;width:240px;height:240px;
+  background:radial-gradient(circle,rgba(255,212,0,.16),transparent 70%);
+}
+.value-table{width:100%;border-collapse:collapse;margin:8px 0 26px;position:relative}
+.value-table th{
+  text-align:left;font-family:var(--font-title);font-size:.74rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--text-gray);padding:12px 0;border-bottom:1px solid var(--line);font-weight:500;
+}
+.value-table td{padding:14px 0;border-bottom:1px solid var(--line);font-size:.96rem;color:var(--text-gray);vertical-align:top}
+.value-table td:last-child{text-align:right;white-space:nowrap;color:var(--yellow);font-weight:600;font-family:var(--font-title)}
+.price-tag{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:6px 0 4px}
+.price-tag .amt{font-family:var(--font-title);font-size:clamp(2.6rem,8vw,4rem);color:var(--yellow);line-height:1}
+.price-tag .cur{font-family:var(--font-title);font-size:1.2rem;color:var(--text)}
+.pay-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.pay{font-size:.8rem;padding:7px 13px;border-radius:100px;background:var(--bg-card-2);border:1px solid var(--line);color:var(--text-gray)}
+
+/* FAQ */
+details{
+  background:var(--bg-card);border:1px solid var(--line);border-radius:var(--r-md);
+  margin-bottom:12px;overflow:hidden;
+}
+details summary{
+  list-style:none;cursor:pointer;padding:22px 60px 22px 24px;position:relative;
+  font-family:var(--font-title);font-weight:500;font-size:1.02rem;color:var(--text);
+}
+details summary::-webkit-details-marker{display:none}
+details summary::after{
+  content:"+";position:absolute;right:22px;top:50%;transform:translateY(-50%);
+  font-size:1.5rem;color:var(--yellow);line-height:1;transition:transform var(--t);
+}
+details[open] summary::after{content:"–"}
+details[open] summary{color:var(--yellow)}
+details .ans{padding:0 24px 24px;font-size:.97rem;color:var(--text-gray)}
+
+/* CTA final */
+.final{
+  background:linear-gradient(160deg,rgba(123,47,247,.28),rgba(14,14,18,0) 65%);
+  text-align:center;
+}
+.scarcity{
+  display:inline-flex;gap:10px;align-items:center;background:var(--violet);color:#fff;
+  border-radius:100px;padding:9px 18px;font-size:.85rem;font-weight:600;margin-bottom:26px;
+}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:56px 0 70px;background:#0A0A0D}
+footer p{font-size:.85rem;line-height:1.75}
+footer .legal{margin-top:18px;padding-top:18px;border-top:1px solid var(--line);color:var(--text-gray)}
+footer h4{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text-gray);font-weight:500;margin-bottom:12px}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:900px){
+  section{padding:74px 0}
+  .hero-grid,.compare-wrap,.trainer{grid-template-columns:1fr;gap:40px}
+  .trainer .portrait{max-width:240px}
+  .grid-3{grid-template-columns:1fr 1fr}
+  nav ul{gap:18px}
+}
+@media (max-width:768px){
+  body{font-size:16px}
+  .grid-2,.grid-3,.incl{grid-template-columns:1fr}
+  .module{grid-template-columns:1fr;gap:16px;padding:24px}
+  .mod-num{display:flex;align-items:baseline;gap:10px}
+  .mod-num b{font-size:2rem}
+  nav{display:none}
+  .hero-facts{gap:20px}
+}
+@media (max-width:550px){
+  .wrap{padding:0 18px}
+  section{padding:60px 0}
+  .btn-cta{width:100%;padding:18px 20px}
+  .compare-wrap{gap:30px}
+  .phone{max-width:250px;border-width:7px}
+  .card,.price-box,.testi-slot{padding:22px}
+  .value-table td,.value-table th{font-size:.9rem}
+  .hero-facts{flex-direction:column;gap:14px}
+  details summary{padding:18px 52px 18px 18px;font-size:.96rem}
+  details .ans{padding:0 18px 20px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .btn-cta:hover{transform:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hbar">
+    <div class="logo">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+        <rect x="8" y="2" width="14" height="26" rx="4" fill="none" stroke="#FFD400" stroke-width="2"/>
+        <rect x="11" y="9" width="8" height="2" rx="1" fill="#B98CFF"/>
+        <rect x="11" y="14" width="8" height="2" rx="1" fill="#FFD400"/>
+        <rect x="11" y="19" width="5" height="2" rx="1" fill="#B98CFF"/>
+      </svg>
+      <span>Monteur Mobile<small>MONTAGE 100 % TÉLÉPHONE</small></span>
+    </div>
+    <nav aria-label="Navigation principale">
+      <ul>
+        <li><a href="#probleme">Le problème</a></li>
+        <li><a href="#programme">Programme</a></li>
+        <li><a href="#prix">Prix</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ 1. HERO ============ -->
+  <section class="hero" aria-labelledby="titre-principal">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="badges">
+          <span class="badge hot">Zéro ordinateur requis</span>
+          <span class="badge">6 semaines · 3 lives / semaine</span>
+          <span class="badge">Groupe WhatsApp privé</span>
+        </div>
+        <h1 id="titre-principal">Monte des vidéos qui retiennent l'attention — <em>avec le téléphone que tu as déjà dans la main.</em></h1>
+        <p class="lead">6 semaines, 3 séances live par semaine, un groupe WhatsApp où tu n'es jamais bloqué seul. Tu apprends le rythme, les coupes, le son et la finition qui font la différence entre une vidéo qu'on scrolle et une vidéo qu'on regarde jusqu'au bout. Zéro ordinateur, zéro logiciel payant. <strong>18 000 FCFA.</strong></p>
+
+        <div class="cta-block">
+          <!-- CTA 1/4 — contraste texte #0E0E12 sur fond #FFD400 = 13.48:1 (AAA), calcul documenté dans le :root -->
+          <a class="btn-cta" href="#">Je réserve ma place au prix de 18 000 FCFA <span class="arrow" aria-hidden="true">→</span></a>
+          <!-- À COMPLÉTER PAR LE CLIENT : lien de paiement (mobile money / carte) -->
+          <p class="cta-note">Paiement mobile money ou carte bancaire · Facilité en 2 versements sur demande</p>
+        </div>
+
+        <div class="hero-facts">
+          <div class="fact"><strong>18</strong><span>séances live encadrées</span></div>
+          <div class="fact"><strong>6</strong><span>modules, un par semaine</span></div>
+          <div class="fact"><strong>0 FCFA</strong><span>de logiciel à acheter</span></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="phone">
+          <span class="notch" aria-hidden="true"></span>
+          <div class="screen" aria-hidden="true">
+            <!-- Illustration de substitution : image verticale 9:16 du feed -->
+            <svg viewBox="0 0 270 480" role="img" aria-label="Aperçu d'une vidéo verticale montée sur téléphone">
+              <defs>
+                <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#221545"/>
+                  <stop offset="1" stop-color="#0E0E12"/>
+                </linearGradient>
+              </defs>
+              <rect width="270" height="480" fill="url(#g1)"/>
+              <circle cx="135" cy="180" r="62" fill="none" stroke="#7B2FF7" stroke-width="2"/>
+              <path d="M120 152 L166 180 L120 208 Z" fill="#FFD400"/>
+              <rect x="26" y="286" width="150" height="12" rx="6" fill="#FFD400" opacity=".9"/>
+              <rect x="26" y="308" width="206" height="12" rx="6" fill="#FFFFFF" opacity=".28"/>
+              <rect x="26" y="330" width="120" height="12" rx="6" fill="#FFFFFF" opacity=".18"/>
+              <g fill="#7B2FF7" opacity=".85">
+                <rect x="26" y="392" width="26" height="8" rx="4"/>
+                <rect x="56" y="392" width="14" height="8" rx="4"/>
+                <rect x="74" y="392" width="40" height="8" rx="4"/>
+                <rect x="118" y="392" width="18" height="8" rx="4"/>
+                <rect x="140" y="392" width="34" height="8" rx="4"/>
+                <rect x="178" y="392" width="12" height="8" rx="4"/>
+                <rect x="194" y="392" width="46" height="8" rx="4"/>
+              </g>
+              <rect x="26" y="374" width="214" height="2" rx="1" fill="#2C2C38"/>
+            </svg>
+          </div>
+          <span class="scr-label after">Format 9:16 · coupes rythmées · sous-titres</span>
+        </div>
+        <!-- À COMPLÉTER PAR LE CLIENT : photo verticale 9:16 d'une vidéo montée affichée sur smartphone -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. PREUVE VISUELLE AVANT / APRÈS (élément signature) ============ -->
+  <section id="avant-apres" aria-labelledby="t-preuve">
+    <div class="wrap">
+      <span class="eyebrow">La même vidéo, deux fois</span>
+      <h2 id="t-preuve">Ce n'est pas la caméra qui change. C'est le montage.</h2>
+      <p class="lead narrow" style="margin:20px 0 44px">Glisse le curseur : à gauche, le rush brut tel qu'il sort du téléphone. À droite, la même séquence après un passage de montage — temps morts supprimés, coupes calées sur la musique, sous-titres lisibles, son équilibré.</p>
+
+      <div class="compare-wrap">
+        <div class="compare" id="cmp">
+          <div class="phone">
+            <span class="notch" aria-hidden="true"></span>
+
+            <!-- Couche APRÈS (dessous) -->
+            <div class="screen" aria-hidden="true">
+              <svg viewBox="0 0 270 480" role="img" aria-label="Version montée">
+                <defs>
+                  <linearGradient id="ga" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#2A1A55"/><stop offset="1" stop-color="#12121A"/>
+                  </linearGradient>
+                </defs>
+                <rect width="270" height="480" fill="url(#ga)"/>
+                <circle cx="135" cy="150" r="54" fill="none" stroke="#FFD400" stroke-width="2"/>
+                <path d="M122 128 L162 150 L122 172 Z" fill="#FFD400"/>
+                <rect x="30" y="240" width="140" height="14" rx="7" fill="#FFD400"/>
+                <rect x="30" y="262" width="200" height="14" rx="7" fill="#FFFFFF" opacity=".3"/>
+                <g fill="#FFD400">
+                  <rect x="30" y="404" width="22" height="10" rx="3"/>
+                  <rect x="56" y="404" width="12" height="10" rx="3"/>
+                  <rect x="72" y="404" width="30" height="10" rx="3"/>
+                  <rect x="106" y="404" width="16" height="10" rx="3"/>
+                  <rect x="126" y="404" width="26" height="10" rx="3"/>
+                  <rect x="156" y="404" width="14" height="10" rx="3"/>
+                  <rect x="174" y="404" width="36" height="10" rx="3"/>
+                  <rect x="214" y="404" width="26" height="10" rx="3"/>
+                </g>
+                <g stroke="#7B2FF7" stroke-width="2">
+                  <path d="M30 380 l10 -14 l10 22 l10 -30 l10 26 l10 -18 l10 14 l10 -22 l10 26 l10 -12 l10 16 l10 -20 l10 24 l10 -14 l10 18 l10 -22 l10 20 l10 -10 l10 12"/>
+                </g>
+              </svg>
+            </div>
+            <span class="scr-label after" style="z-index:3">Monté · rythme + son + finition</span>
+
+            <!-- Couche AVANT (au-dessus, révélée par le curseur) -->
+            <div class="screen layer-before" style="z-index:4">
+              <div aria-hidden="true" style="position:absolute;inset:0">
+                <svg viewBox="0 0 270 480" role="img" aria-label="Rush brut">
+                  <rect width="270" height="480" fill="#1A1A20"/>
+                  <circle cx="135" cy="150" r="54" fill="none" stroke="#3A3A48" stroke-width="2"/>
+                  <path d="M122 128 L162 150 L122 172 Z" fill="#5A5A68"/>
+                  <rect x="30" y="240" width="180" height="14" rx="7" fill="#FFFFFF" opacity=".08"/>
+                  <rect x="30" y="262" width="120" height="14" rx="7" fill="#FFFFFF" opacity=".06"/>
+                  <rect x="30" y="404" width="210" height="10" rx="3" fill="#3A3A48"/>
+                  <g stroke="#3A3A48" stroke-width="2">
+                    <path d="M30 380 l30 -3 l30 5 l30 -4 l30 3 l30 -2 l30 4 l30 -3"/>
+                  </g>
+                </svg>
+              </div>
+              <span class="scr-label before">Rush brut · plan long, temps morts</span>
+            </div>
+
+            <span class="divider" aria-hidden="true"></span>
+          </div>
+          <!-- À COMPLÉTER PAR LE CLIENT : deux captures verticales réelles (même séquence : rush brut / version montée) -->
+        </div>
+
+        <div>
+          <div class="slider-row">
+            <label for="cmp-range">Curseur de comparaison : glisse vers la droite pour révéler le rush brut, vers la gauche pour la version montée</label>
+            <input id="cmp-range" type="range" min="0" max="100" step="1" value="50"
+                   aria-label="Proportion affichée du rush brut par rapport à la version montée">
+            <div class="readout" id="cmp-readout" aria-live="polite">
+              Affichage : <b>50 %</b> de rush brut à gauche, <b>50 %</b> de version montée à droite.
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top:28px">
+            <div class="card" style="padding:22px">
+              <h3 style="font-size:1rem;color:var(--text-gray)">Rush brut</h3>
+              <p style="font-size:.93rem">Un seul plan, des hésitations au début, un son plat, aucun texte. Le spectateur décide de partir avant la troisième seconde.</p>
+            </div>
+            <div class="card" style="padding:22px;border-color:#3A2A5E">
+              <h3 style="font-size:1rem;color:var(--yellow)">Version montée</h3>
+              <p style="font-size:.93rem">Accroche immédiate, coupes calées sur la musique, sous-titres lisibles sans le son, image cohérente. Même tournage, autre résultat.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. MIROIR DU PROBLÈME ============ -->
+  <section id="probleme" aria-labelledby="t-probleme">
+    <div class="wrap">
+      <span class="eyebrow">Est-ce que ça te parle ?</span>
+      <h2 id="t-probleme">Tes vidéos sont bonnes. Mais elles traînent.</h2>
+      <div class="grid-2" style="margin-top:38px;align-items:start">
+        <div>
+          <p class="lead">Tu tournes. Tu as des idées. Tu publies. Et pourtant, à la lecture, il se passe toujours la même chose : la vidéo met trop longtemps à démarrer, il y a un blanc au milieu, le son de ta voix se noie dans la musique, et le texte à l'écran est illisible sur un petit téléphone.</p>
+          <p style="margin-top:18px">Le contenu est là. C'est la mise en forme qui laisse le spectateur partir.</p>
+        </div>
+        <ul class="pain-list">
+          <li><span class="mk" aria-hidden="true">01</span><span>Tu passes des heures à monter et le résultat reste « moyen », sans que tu saches dire pourquoi.</span></li>
+          <li><span class="mk" aria-hidden="true">02</span><span>Tu regardes tes anciennes vidéos et tu vois bien qu'il faudrait couper — mais pas où.</span></li>
+          <li><span class="mk" aria-hidden="true">03</span><span>Tu ajoutes des transitions et des effets en espérant que ça sauve le rythme.</span></li>
+          <li><span class="mk" aria-hidden="true">04</span><span>Tu crois que le problème, c'est ton téléphone, ton micro, ou le fait de ne pas avoir de MacBook.</span></li>
+          <li><span class="mk" aria-hidden="true">05</span><span>Tu abandonnes des rushes dans ta galerie parce que « ça prend trop de temps ».</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. AGITATION — LE COÛT DE L'INACTION ============ -->
+  <section aria-labelledby="t-cout">
+    <div class="wrap">
+      <span class="eyebrow">Le coût de ne rien changer</span>
+      <h2 id="t-cout">Ce n'est pas grave. Sauf que ça se répète chaque semaine.</h2>
+      <div class="grid-3" style="margin-top:40px">
+        <div class="card">
+          <div class="icon-box" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#FFD400" stroke-width="2" stroke-linecap="round">
+              <path d="M3 18 L9 18 L14 18 L21 18"/><path d="M3 12 L21 12" opacity=".3"/>
+            </svg>
+          </div>
+          <h3>Des vues qui restent plates</h3>
+          <p>Publier plus ne change rien quand la rétention casse dans les premières secondes. Tu accumules des vidéos, pas de l'audience.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#B98CFF" stroke-width="2" stroke-linecap="round">
+              <path d="M4 5h16v11H8l-4 4z"/><path d="M9 10h6"/>
+            </svg>
+          </div>
+          <h3>Des marques qui ne répondent pas</h3>
+          <p>Une marque juge ton niveau sur trois vidéos. Si la finition n'y est pas, ton message reste sans réponse — et tu ne sais jamais pourquoi.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#FFD400" stroke-width="2" stroke-linecap="round">
+              <circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>
+            </svg>
+          </div>
+          <h3>Du temps que tu ne récupères pas</h3>
+          <p>Monter à l'instinct, refaire, hésiter, exporter trois fois : c'est le temps qui te manquera pour tourner la vidéo suivante.</p>
+        </div>
+      </div>
+      <p class="lead narrow" style="margin-top:36px">Et pendant ce temps, des créateurs avec un téléphone équivalent au tien publient des vidéos qu'on regarde jusqu'à la fin. Ils n'ont pas plus de matériel. Ils ont un rythme.</p>
+    </div>
+  </section>
+
+  <!-- ============ 5. RENVERSEMENT DE CROYANCE ============ -->
+  <section aria-labelledby="t-croyance">
+    <div class="wrap">
+      <div class="belief">
+        <span class="eyebrow">Renversement</span>
+        <h2 id="t-croyance" class="sr-only" style="position:absolute;left:-9999px">Le matériel n'est pas ton problème</h2>
+        <blockquote>« Le matériel n'est pas ton problème. <span>C'est le rythme.</span> »</blockquote>
+        <div class="grid-2" style="margin-top:30px">
+          <p>Un MacBook ne t'apprend pas où couper. Un micro à 80 000 FCFA ne supprime pas un temps mort. Une caméra 4K ne fabrique pas une accroche. Ce qui retient l'attention, c'est une suite de décisions : quand couper, quoi garder, quoi jeter, quel son en dessous, quel texte à l'écran et à quel moment.</p>
+          <p>Ces décisions s'apprennent, se répètent, et se prennent parfaitement <strong>sur un téléphone</strong>. C'est exactement ce que tu viens travailler ici, pendant six semaines, sur tes propres vidéos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6. LA SOLUTION : MONTEUR MOBILE ============ -->
+  <section id="formation" aria-labelledby="t-solution">
+    <div class="wrap">
+      <span class="eyebrow">La formation</span>
+      <h2 id="t-solution">Monteur Mobile — six semaines pour transformer ta façon de monter</h2>
+      <p class="lead narrow" style="margin:20px 0 40px">Trois séances live par semaine, écran de téléphone partagé, sur les mêmes apps que toi. Entre les lives, tu pratiques sur le contenu que tu publies de toute façon, et le groupe WhatsApp privé sert à débloquer, corriger, comparer.</p>
+
+      <h3 style="margin-bottom:18px">Ce qui est inclus</h3>
+      <ul class="incl">
+        <li><span class="tick" aria-hidden="true">✓</span><span><strong>18 séances live</strong> : 3 par semaine, environ 1 h à 1 h 15 chacune, démonstrations faites sur téléphone.</span></li>
+        <li><span class="tick" aria-hidden="true">✓</span><span><strong>Les enregistrements de chaque live</strong>, déposés dans le groupe pour le visionnage en différé et le téléchargement.</span></li>
+        <li><span class="tick" aria-hidden="true">✓</span><span><strong>Le groupe WhatsApp privé</strong>, qui reste ouvert après la fin des six semaines.</span></li>
+        <li><span class="tick" aria-hidden="true">✓</span><span><strong>Les ressources partagées</strong> : presets, templates de titres, bibliothèque de sons et musiques libres de droits.</span></li>
+        <li><span class="tick" aria-hidden="true">✓</span><span><strong>Des livrables notés chaque semaine</strong>, jusqu'à une vidéo complète évaluée en live par le formateur.</span></li>
+        <li><span class="tick" aria-hidden="true">✓</span><span><strong>Uniquement des outils gratuits</strong> (ou dont la version gratuite suffit) : aucun abonnement à ajouter.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 7. PROGRAMME SEMAINE PAR SEMAINE ============ -->
+  <section id="programme" aria-labelledby="t-programme">
+    <div class="wrap">
+      <span class="eyebrow">Semaine par semaine</span>
+      <h2 id="t-programme">Le programme des 6 modules</h2>
+      <p class="lead narrow" style="margin:20px 0 40px">Chaque semaine a un objectif unique et un livrable. Rien d'abstrait : à la fin de chaque module, quelque chose est monté, exporté, publié.</p>
+
+      <article class="module">
+        <div class="mod-num">Phase <b>01</b></div>
+        <div>
+          <h3>Semaine 1 — Ton studio tient dans ta poche</h3>
+          <p class="brief">On installe et on maîtrise l'environnement de travail mobile : l'app de montage principale, l'organisation des rushes, la gestion de l'espace de stockage et de la batterie. À la fin de la semaine, tu montes ta première vidéo propre de 30 secondes du début à la fin, sans jamais toucher un ordinateur.</p>
+          <ul class="check">
+            <li><span class="tick" aria-hidden="true">✓</span>Installer et configurer ton app de montage (version gratuite incluse)</li>
+            <li><span class="tick" aria-hidden="true">✓</span>Créer un système de dossiers pour ne plus jamais perdre un rush</li>
+            <li><span class="tick" aria-hidden="true">✓</span>Libérer et gérer l'espace sur un téléphone plein</li>
+            <li><span class="tick" aria-hidden="true">✓</span>Comprendre les formats, résolutions et cadences (9:16, 1080p, 30/60 fps)</li>
+            <li class="deliver"><span class="tick" aria-hidden="true">★</span>Livrable : une première vidéo de 30 s montée et exportée</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="module">
+        <div class="mod-num">Phase <b>02</b></div>
+        <div>
+          <h3>Semaine 2 — Le rythme : couper au bon moment</h3>
+          <p class="brief">Le cœur du problème de 90 % des créateurs. On travaille la coupe, la respiration, la suppression des temps morts et la synchronisation sur la musique. Tu apprends à reconnaître à l'œil et à l'oreille l'instant exact où une vidéo commence à ennuyer — et à le supprimer.</p>
+          <ul class="check">
+            <li><span class="tick" aria-hidden="true">✓</span>Repérer et éliminer les temps morts et les hésitations</li>
+            <li><span class="tick" aria-hidden="true">✓</span>Poser des coupes sur les temps forts de la musique</li>
+            <li><span class="tick" aria-hidden="true">✓</span>Utiliser les J-cuts et L-cuts pour enchaîner sans à-coups</li>
+            <li><span class="tick" aria-hidden="true">✓</span>Doser la vitesse : ralentis, accélérés, freeze frames</li>
+            <li class="deliver"><span class="tick" aria-hidden="true">★</span>Livrable : remonter une de tes anciennes vidéos et comparer avant/après</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="module">
+        <div class="mod-num">Phase <b>03</b></div>
+        <div>
+          <h3>Semaine 3 — Les 3 premières secondes</h3>
+          <p class="brief">Une vidéo bien montée qui n'accroche pas ne sera jamais vue. On construit des hooks visuels et sonores, on structure la vidéo pour que le spectateur reste, et on apprend à monter en fonction de la rétention plutôt qu'à l'instinct.</p>
+          <ul class="check">
+            <li><span class="tick" aria-hidden="true">✓</span>Construire 5 types de hooks visuels réutilisables</li>
+            <li><span class="tick" aria-hidden="true">✓</span>Écrire et monter une accroche parlée en moins de 3 secondes</li>
+            <li><span class="tick" aria-hidden="true">✓</span>Structurer une vidéo en boucle pour relancer le visionnage</li>
+            <li><span class="tick" aria-hidden="true">✓</span>Lire tes statistiques de rétention et corriger le montage en conséquence</li>
+            <li class="deliver"><span class="tick" aria-hidden="true">★</span>Livrable : 3 versions d'un même hook testées sur ton compte</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="module">
+        <div class="mod-num">Phase <b>04</b></div>
+        <div>
+          <h3>Semaine 4 — Son, voix et sous-titres</h3>
+          <p class="brief">Le son est ce qui sépare l'amateur du pro, et personne n'y fait attention. On nettoie ta voix, on équilibre la musique, on ajoute des effets sonores placés au bon endroit, et on produit des sous-titres lisibles et rythmés adaptés au visionnage sans son.</p>
+          <ul class="check">
+            <li><span class="tick" aria-hidden="true">✓</span>Enregistrer une voix off propre avec un téléphone (et sans micro)</li>
+            <li><span class="tick" aria-hidden="true">✓</span>Réduire le bruit de fond et le souffle</li>
+            <li><span class="tick" aria-hidden="true">✓</span>Équilibrer voix / musique / effets sans écraser la parole</li>
+            <li><span class="tick" aria-hidden="true">✓</span>Créer des sous-titres animés lisibles et bien synchronisés</li>
+            <li><span class="tick" aria-hidden="true">✓</span>Constituer ta bibliothèque de sons et musiques libres de droits</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="module">
+        <div class="mod-num">Phase <b>05</b></div>
+        <div>
+          <h3>Semaine 5 — La finition qui fait « pro »</h3>
+          <p class="brief">On travaille tout ce qui donne l'impression qu'il y a un budget derrière la vidéo : étalonnage des couleurs, cohérence visuelle d'un post à l'autre, textes et animations propres, transitions justifiées. On construit aussi ton identité visuelle réutilisable pour aller plus vite.</p>
+          <ul class="check">
+            <li><span class="tick" aria-hidden="true">✓</span>Étalonner tes couleurs pour une image nette et cohérente</li>
+            <li><span class="tick" aria-hidden="true">✓</span>Créer et sauvegarder tes presets et templates de titres</li>
+            <li><span class="tick" aria-hidden="true">✓</span>Choisir des transitions qui servent le récit (et bannir les autres)</li>
+            <li><span class="tick" aria-hidden="true">✓</span>Définir ta charte visuelle : polices, couleurs, placement des textes</li>
+            <li><span class="tick" aria-hidden="true">✓</span>Exporter en qualité maximale sans exploser le poids du fichier</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="module">
+        <div class="mod-num">Phase <b>06</b></div>
+        <div>
+          <h3>Semaine 6 — Produire vite, publier régulièrement, être payé</h3>
+          <p class="brief">Dernière semaine tournée vers la durée : on met en place un processus de production qui te permet de sortir plusieurs vidéos par semaine sans t'épuiser. On aborde aussi le montage pour les autres : tarifs réalistes en FCFA, comment présenter ton travail et décrocher tes premiers clients.</p>
+          <ul class="check">
+            <li><span class="tick" aria-hidden="true">✓</span>Bâtir un workflow de tournage-montage en batch</li>
+            <li><span class="tick" aria-hidden="true">✓</span>Réduire ton temps de montage par vidéo de moitié</li>
+            <li><span class="tick" aria-hidden="true">✓</span>Monter un portfolio de 3 vidéos qui montre ton niveau</li>
+            <li><span class="tick" aria-hidden="true">✓</span>Fixer tes tarifs de montage et rédiger une offre simple</li>
+            <li class="deliver"><span class="tick" aria-hidden="true">★</span>Livrable final : une vidéo complète évaluée en live par le formateur</li>
+          </ul>
+        </div>
+      </article>
+
+      <div class="cta-block" style="text-align:center">
+        <!-- CTA 2/4 — même paire de couleurs : 13.48:1 (AAA) -->
+        <a class="btn-cta" href="#">Je réserve ma place au prix de 18 000 FCFA <span class="arrow" aria-hidden="true">→</span></a>
+        <!-- À COMPLÉTER PAR LE CLIENT : lien de paiement (mobile money / carte) -->
+        <p class="cta-note">Tu reçois le lien du groupe WhatsApp privé et le calendrier des lives après confirmation du paiement.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 8. LE FORMATEUR ============ -->
+  <section id="formateur" aria-labelledby="t-formateur">
+    <div class="wrap trainer">
+      <div class="portrait">
+        <!-- Placeholder : aucune photo du formateur fournie -->
+        <svg viewBox="0 0 280 320" role="img" aria-label="Portrait du formateur à compléter">
+          <rect width="280" height="320" fill="#1F1F29"/>
+          <circle cx="140" cy="122" r="46" fill="#2C2C38"/>
+          <path d="M56 296c0-50 38-84 84-84s84 34 84 84z" fill="#2C2C38"/>
+          <rect x="196" y="196" width="46" height="80" rx="10" fill="#0E0E12" stroke="#FFD400" stroke-width="2"/>
+          <rect x="204" y="208" width="30" height="4" rx="2" fill="#FFD400"/>
+          <rect x="204" y="218" width="20" height="4" rx="2" fill="#B98CFF"/>
+        </svg>
+      </div>
+      <!-- À COMPLÉTER PAR LE CLIENT : photo du formateur (portrait vertical, en situation de montage sur téléphone) -->
+      <div>
+        <span class="eyebrow">Qui enseigne</span>
+        <h2 id="t-formateur">Un monteur qui travaille dans les mêmes conditions que toi</h2>
+        <p class="lead" style="margin-top:20px">Monteur indépendant, <strong>4 ans d'expérience</strong>, au quotidien sur des contenus courts pour des créateurs et des petites marques. Il a déjà <strong>formé une centaine de personnes</strong>.</p>
+        <p style="margin-top:16px">Il n'enseigne que ce qu'il pratique lui-même : les démonstrations des lives se font sur smartphone, écran partagé, avec les mêmes boutons que ceux que tu as sous les doigts. Pas de studio, pas de station de montage à 2 millions — un téléphone, et des décisions de montage.</p>
+        <!-- À COMPLÉTER PAR LE CLIENT : prénom / nom et pseudo du formateur, lien vers son portfolio -->
+        <p style="margin-top:16px;font-size:.9rem">
+          <!-- À COMPLÉTER PAR LE CLIENT : nom du formateur --> Nom du formateur à renseigner.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 9. RÉSULTATS ET TRANSFORMATIONS ATTENDUES ============ -->
+  <section id="resultats" aria-labelledby="t-resultats">
+    <div class="wrap">
+      <span class="eyebrow">Après six semaines</span>
+      <h2 id="t-resultats">Ce que tu sais faire à la sortie</h2>
+      <p class="lead narrow" style="margin:20px 0 38px">Ce sont les objectifs pédagogiques de la formation, module par module. Ce que tu en fais ensuite dépend de ta pratique et de ta régularité.</p>
+      <div class="grid-2">
+        <div class="result-card">
+          <h3>Tu coupes en sachant pourquoi</h3>
+          <p>Tu repères les temps morts, tu poses tes coupes sur les temps forts, tu enchaînes en J-cut et L-cut sans à-coups.</p>
+        </div>
+        <div class="result-card">
+          <h3>Tes trois premières secondes tiennent</h3>
+          <p>Tu disposes de 5 types de hooks réutilisables, et tu sais lire tes statistiques de rétention pour corriger un montage.</p>
+        </div>
+        <div class="result-card">
+          <h3>Ton son ne trahit plus l'amateur</h3>
+          <p>Voix off propre enregistrée au téléphone, bruit de fond réduit, musique équilibrée, sous-titres lisibles sans le son.</p>
+        </div>
+        <div class="result-card">
+          <h3>Tes vidéos se ressemblent enfin</h3>
+          <p>Couleurs étalonnées, presets et templates enregistrés, charte visuelle définie : une identité reconnaissable d'un post à l'autre.</p>
+        </div>
+        <div class="result-card">
+          <h3>Tu montes deux fois plus vite</h3>
+          <p>Un workflow en batch, l'objectif étant de réduire de moitié ton temps de montage par vidéo pour publier régulièrement.</p>
+        </div>
+        <div class="result-card">
+          <h3>Tu peux monter pour les autres</h3>
+          <p>Un portfolio de 3 vidéos, une grille de tarifs en FCFA et une offre simple à présenter à tes premiers clients.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TÉMOIGNAGES (structure vide) ============ -->
+  <section id="temoignages" aria-labelledby="t-temoignages">
+    <div class="wrap">
+      <span class="eyebrow">Ils sont passés par là</span>
+      <h2 id="t-temoignages">Témoignages d'anciens participants</h2>
+      <div class="grid-3" style="margin-top:36px">
+        <div class="testi-slot">
+          <div class="ph-avatar" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5A5A68" stroke-width="2">
+              <circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/>
+            </svg>
+          </div>
+          <div class="ln m" aria-hidden="true"></div><div class="ln" aria-hidden="true"></div><div class="ln s" aria-hidden="true"></div>
+          <p class="testi-note">Emplacement témoignage 1</p>
+        </div>
+        <div class="testi-slot">
+          <div class="ph-avatar" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5A5A68" stroke-width="2">
+              <circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/>
+            </svg>
+          </div>
+          <div class="ln m" aria-hidden="true"></div><div class="ln" aria-hidden="true"></div><div class="ln s" aria-hidden="true"></div>
+          <p class="testi-note">Emplacement témoignage 2</p>
+        </div>
+        <div class="testi-slot">
+          <div class="ph-avatar" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5A5A68" stroke-width="2">
+              <circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/>
+            </svg>
+          </div>
+          <div class="ln m" aria-hidden="true"></div><div class="ln" aria-hidden="true"></div><div class="ln s" aria-hidden="true"></div>
+          <p class="testi-note">Emplacement témoignage 3</p>
+        </div>
+      </div>
+      <!-- À COMPLÉTER PAR LE CLIENT : 3 témoignages (nom, métier, résultat chiffré, photo) -->
+      <p class="testi-note">Aucun témoignage n'est affiché tant qu'il n'a pas été fourni et vérifié : un témoignage inventé constitue une pratique commerciale trompeuse.</p>
+    </div>
+  </section>
+
+  <!-- ============ 10. PRIX ============ -->
+  <section id="prix" aria-labelledby="t-prix">
+    <div class="wrap">
+      <span class="eyebrow">Investissement</span>
+      <h2 id="t-prix">18 000 FCFA pour les six semaines, tout compris</h2>
+      <div class="price-box" style="margin-top:34px">
+        <h3 style="margin-bottom:6px">Ce que couvre le tarif</h3>
+        <table class="value-table">
+          <caption class="sr-only" style="position:absolute;left:-9999px">Détail de ce qui est inclus dans les 18 000 FCFA</caption>
+          <thead>
+            <tr><th scope="col">Élément</th><th scope="col">Compris</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>18 séances live encadrées (3 par semaine × 6 semaines, 1 h à 1 h 15 chacune)</td><td>Inclus</td></tr>
+            <tr><td>Enregistrement de chaque live, téléchargeable dans le groupe</td><td>Inclus</td></tr>
+            <tr><td>Groupe WhatsApp privé, maintenu ouvert après la formation</td><td>Inclus</td></tr>
+            <tr><td>Presets, templates de titres, bibliothèque de sons libres de droits</td><td>Inclus</td></tr>
+            <tr><td>Évaluation en live de tes livrables, dont la vidéo finale</td><td>Inclus</td></tr>
+            <tr><td>Licences et abonnements logiciels</td><td>0 FCFA</td></tr>
+            <tr><td>Ordinateur, MacBook, micro externe</td><td>Non requis</td></tr>
+          </tbody>
+        </table>
+
+        <div class="price-tag">
+          <span class="amt">18 000</span><span class="cur">FCFA</span>
+          <span style="color:var(--text-gray);font-size:.95rem">— soit 1 000 FCFA la séance live, tout le reste en plus.</span>
+        </div>
+        <p style="margin-top:14px">Six semaines de suivi, dix-huit rendez-vous en direct, un groupe qui reste ouvert ensuite : le calcul est volontairement simple à faire. Une seule mission de montage facturée à un client — ce qu'on prépare en semaine 6 — suffit largement à couvrir le tarif.</p>
+
+        <div class="pay-row" aria-label="Moyens de paiement acceptés">
+          <span class="pay">Orange Money</span>
+          <span class="pay">Wave</span>
+          <span class="pay">MTN MoMo</span>
+          <span class="pay">Moov Money</span>
+          <span class="pay">Carte bancaire</span>
+          <span class="pay">2 versements sur demande</span>
+        </div>
+
+        <div class="cta-block">
+          <!-- CTA 3/4 — texte #0E0E12 sur #FFD400 = 13.48:1 (AAA) -->
+          <a class="btn-cta" href="#">Je réserve ma place au prix de 18 000 FCFA <span class="arrow" aria-hidden="true">→</span></a>
+          <!-- À COMPLÉTER PAR LE CLIENT : lien de paiement (mobile money / carte) -->
+          <p class="cta-note">La facilité en deux versements se demande <strong>avant</strong> l'inscription.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 11. FAQ ============ -->
+  <section id="faq" aria-labelledby="t-faq">
+    <div class="wrap narrow">
+      <span class="eyebrow">Questions fréquentes</span>
+      <h2 id="t-faq">Les objections qu'on nous pose avant chaque session</h2>
+      <div style="margin-top:34px">
+
+        <details>
+          <summary>J'ai vraiment besoin d'un ordinateur ou d'un MacBook ?</summary>
+          <div class="ans">Non, et c'est tout le principe de cette formation. Tout est enseigné et réalisé sur téléphone, du premier import jusqu'à l'export final. Le formateur lui-même fait ses démonstrations sur smartphone pendant les lives, écran partagé, pour que tu voies exactement les mêmes boutons que toi.</div>
+        </details>
+
+        <details>
+          <summary>Mon téléphone est un Android d'entrée de gamme, est-ce que ça suffit ?</summary>
+          <div class="ans">Oui. Les apps utilisées fonctionnent sur Android et iPhone, y compris sur des modèles modestes. Tu as besoin d'environ 2 Go d'espace libre pour travailler confortablement, et la semaine 1 est justement consacrée à faire de la place et à optimiser ton téléphone. Si ton appareil rame, on te montre les réglages qui allègent le montage.</div>
+        </details>
+
+        <details>
+          <summary>Faut-il payer des logiciels ou des abonnements en plus des 18 000 FCFA ?</summary>
+          <div class="ans">Non. Toute la formation est conçue autour d'outils gratuits ou avec une version gratuite pleinement suffisante. Aucun abonnement n'est nécessaire pour suivre les 6 semaines et obtenir des résultats. Si tu veux plus tard passer à une version payante, on t'explique ce que ça apporte réellement — mais ce n'est jamais imposé.</div>
+        </details>
+
+        <details>
+          <summary>Ma connexion internet est instable, comment je fais pour les lives ?</summary>
+          <div class="ans">Les séances sont pensées pour des connexions réelles, pas idéales : format léger, et chaque live est enregistré puis déposé dans le groupe WhatsApp privé. Tu peux le regarder en différé, le télécharger quand tu as du réseau ou du wifi, et poser tes questions par écrit dans le groupe. Rater un live ne veut jamais dire rater le contenu.</div>
+        </details>
+
+        <details>
+          <summary>Combien de temps par semaine dois-je y consacrer ?</summary>
+          <div class="ans">Compte 3 séances live d'environ 1 h à 1 h 15, plus 2 à 3 heures de pratique sur tes propres vidéos. Soit environ 5 à 6 heures par semaine. C'est volontairement compatible avec un travail ou des études : la pratique se fait sur du contenu que tu publies de toute façon.</div>
+        </details>
+
+        <details>
+          <summary>Je débute complètement, ou au contraire je monte déjà un peu. Est-ce adapté ?</summary>
+          <div class="ans">La formation s'adresse à ceux qui publient déjà sur TikTok ou Instagram mais dont les vidéos manquent de rythme et de finition. Si tu débutes, la semaine 1 te met à niveau depuis zéro. Si tu montes déjà, tu vas surtout progresser sur le rythme, le son et la finition — les trois points qui bloquent la majorité des créateurs, quel que soit leur niveau.</div>
+        </details>
+
+        <details>
+          <summary>Comment se passe le paiement des 18 000 FCFA ?</summary>
+          <div class="ans">Le paiement se fait par mobile money (Orange Money, Wave, MTN MoMo, Moov Money selon ton pays) ou par carte bancaire. Une fois le paiement confirmé, tu reçois le lien du groupe WhatsApp privé et le calendrier des séances live. Une facilité en deux versements est possible : il suffit de la demander avant de t'inscrire.</div>
+        </details>
+
+        <details>
+          <summary>Qui est le formateur ?</summary>
+          <div class="ans">Un monteur indépendant avec 4 ans d'expérience, qui travaille au quotidien sur des contenus courts pour créateurs et petites marques, et qui a déjà formé une centaine de personnes. Il n'enseigne que ce qu'il pratique lui-même — sur téléphone, dans les mêmes conditions que toi.</div>
+        </details>
+
+        <details>
+          <summary>Le groupe WhatsApp reste-t-il ouvert après les 6 semaines ?</summary>
+          <div class="ans">Oui. Le groupe reste accessible après la fin de la formation : tu gardes les enregistrements, les ressources partagées et le contact avec les autres participants. C'est aussi là que circulent les opportunités de missions de montage entre membres.</div>
+        </details>
+
+        <details>
+          <summary>Combien de places sont disponibles ?</summary>
+          <div class="ans">Les groupes sont volontairement limités pour que chacun puisse poser ses questions et faire évaluer ses vidéos pendant les lives. Quand la session est complète, l'inscription est fermée jusqu'à la promotion suivante. Si l'idée te parle, mieux vaut réserver maintenant.
+          <!-- À COMPLÉTER PAR LE CLIENT : nombre exact de places de la session et date de démarrage --></div>
+        </details>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 12. CTA FINAL + RARETÉ ============ -->
+  <section class="final" aria-labelledby="t-final">
+    <div class="wrap narrow">
+      <span class="scarcity"><span aria-hidden="true">●</span> Places limitées pour garder les lives interactifs</span>
+      <h2 id="t-final">Tu as déjà l'appareil. Il te manque le rythme.</h2>
+      <p class="lead" style="margin:22px auto 0;max-width:660px">Six semaines, dix-huit lives, un groupe qui répond. Tu montes sur le téléphone que tu utilises déjà, sur les vidéos que tu publies déjà. Le groupe est fermé dès que la session est complète — l'inscription rouvre alors à la promotion suivante.</p>
+
+      <div class="cta-block">
+        <!-- CTA 4/4 — texte #0E0E12 sur #FFD400 = 13.48:1 (AAA) -->
+        <a class="btn-cta" href="#">Je réserve ma place au prix de 18 000 FCFA <span class="arrow" aria-hidden="true">→</span></a>
+        <!-- À COMPLÉTER PAR LE CLIENT : lien de paiement (mobile money / carte) -->
+        <p class="cta-note">Mobile money ou carte bancaire · Accès au groupe WhatsApp privé dès confirmation</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <h4>Mentions et avertissements</h4>
+    <p><strong>Nature de l'offre :</strong> Monteur Mobile est une formation pédagogique au montage vidéo sur smartphone. Elle transmet une méthode, des exercices et un accompagnement en direct ; elle ne constitue ni une promesse d'audience, ni une garantie de revenus, ni une offre d'emploi.</p>
+    <p style="margin-top:12px"><strong>Résultats :</strong> les compétences et livrables décrits sur cette page correspondent aux objectifs pédagogiques des six modules. Les résultats obtenus (vues, rétention, clients, revenus de montage) dépendent du travail fourni, de la régularité de publication, du marché et de facteurs extérieurs à la formation. Aucun résultat individuel n'est garanti. Les tarifs de montage évoqués en semaine 6 sont des repères de marché, non des revenus promis.</p>
+    <p style="margin-top:12px"><strong>Indépendance :</strong> cette formation n'est ni affiliée, ni parrainée, ni approuvée par TikTok, Meta (Facebook, Instagram, WhatsApp), Google/YouTube, ni par les éditeurs des applications de montage utilisées. Les marques citées appartiennent à leurs propriétaires respectifs et ne sont mentionnées qu'à titre descriptif.</p>
+    <p class="legal">
+      © <span id="year">2025</span> Monteur Mobile.
+      <!-- À COMPLÉTER PAR LE CLIENT : raison sociale, pays, adresse e-mail de contact, CGV, politique de confidentialité, conditions de remboursement -->
+      Mentions légales, CGV et contact à compléter.
+    </p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var range = document.getElementById('cmp-range');
+  var cmp   = document.getElementById('cmp');
+  var out   = document.getElementById('cmp-readout');
+  if(!range || !cmp || !out) return;
+
+  function render(){
+    var v = parseInt(range.value, 10);
+    if (isNaN(v)) v = 50;
+    cmp.style.setProperty('--reveal', v + '%');
+    out.innerHTML = 'Affichage : <b>' + v + ' %</b> de rush brut à gauche, <b>' + (100 - v) +
+                    ' %</b> de version montée à droite.';
+  }
+  range.addEventListener('input', render);
+  render();
+
+  var y = document.getElementById('year');
+  if (y) y.textContent = new Date().getFullYear();
+})();
+</script>
+
+</body>
+</html>
